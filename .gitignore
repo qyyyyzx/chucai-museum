@@ -44,3 +44,8 @@ project.private.config.json
 .aider*
 .claude/
 *.backup
+.agents/
+skills-lock.json
+*.pptx
+*.doc
+docs/presentation.html
