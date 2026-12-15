@@ -1,7 +1,7 @@
 <template>
   <view v-if="visible" class="loading-state" :class="{ 'fullscreen': fullscreen }">
     <view class="loading-content">
-      <uni-icons type="loop" size="40" color="#2979ff" class="loading-icon" />
+      <uni-icons type="loop" size="40" color="#5B7A6F" class="loading-icon" />
       <text class="loading-text">{{ text }}</text>
     </view>
   </view>
@@ -41,7 +41,7 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(243, 238, 227, 0.92);
   z-index: 999;
 }
 
@@ -67,6 +67,7 @@ export default {
 .loading-text {
   margin-top: 16rpx;
   font-size: 28rpx;
-  color: #666666;
+  color: rgba(43, 43, 40, 0.55);
+  letter-spacing: 4rpx;
 }
 </style>

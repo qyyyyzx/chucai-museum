@@ -1,7 +1,7 @@
 <template>
   <view class="exit-button-wrap">
     <button class="exit-button" @tap="handleExit">
-      <uni-icons type="back" size="16" color="#ffffff" />
+      <uni-icons type="back" size="16" color="#F7F3E8" />
       <text class="exit-text">{{ text }}</text>
     </button>
   </view>
@@ -50,12 +50,14 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #2979ff;
-  color: #ffffff;
+  background-color: #B03A2E;
+  color: #F7F3E8;
   border: none;
-  border-radius: 8rpx;
+  border-radius: 2rpx;
+  box-shadow: inset 0 0 0 2rpx rgba(247, 243, 232, 0.35);
   padding: 16rpx 32rpx;
   font-size: 28rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   line-height: 1.5;
 }
 
@@ -65,5 +67,6 @@ export default {
 
 .exit-text {
   margin-left: 8rpx;
+  letter-spacing: 4rpx;
 }
 </style>
