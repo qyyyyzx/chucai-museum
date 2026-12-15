@@ -6,13 +6,15 @@
     <!-- 错误状态 -->
     <error-message v-else-if="errorMsg" :message="errorMsg" />
 
-    <!-- 空状态 -->
+    <!-- 空状态：极细圆圈 + 淡墨图标 -->
     <view v-else-if="list.length === 0" class="empty-state">
-      <uni-icons type="location" size="60" color="#cccccc" />
+      <view class="empty-ring">
+        <uni-icons type="location" size="60" color="rgba(43,43,40,0.35)" />
+      </view>
       <text class="empty-text">附近暂无餐厅</text>
     </view>
 
-    <!-- 餐厅列表 -->
+    <!-- 核心列表：楚风册页卡片 -->
     <view v-else class="list-wrap">
       <view
         v-for="item in list"
@@ -111,77 +113,142 @@ export default {
 </script>
 
 <style scoped>
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板（style-presets #21）：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
 .page {
-  background-color: #f5f5f5;
   min-height: 100vh;
-  padding: 20rpx;
-  box-sizing: border-box;
+  background-color: #F3EEE3;
+  /* 宣纸帘纹：双向极淡织纹，纯 CSS 无外链 */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(43, 43, 40, 0.02) 0, rgba(43, 43, 40, 0.02) 2rpx, transparent 2rpx, transparent 14rpx),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 2rpx, transparent 2rpx, transparent 18rpx);
 }
 
+/* 墨线压顶 */
+.page::before {
+  content: '';
+  display: block;
+  height: 4rpx;
+  background-color: #2B2B28;
+}
+
+/* 列表容器：左右 48rpx 大留白 */
+.list-wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 32rpx 48rpx 40rpx;
+}
+
+/* 册页卡片：白页贴于宣纸之上 */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
+}
+
+/* 卡片头部：餐厅名称 + 距离，下接界格细线 */
+.card-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 20rpx;
+  margin-bottom: 8rpx;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.12);
+}
+
+/* 界格左端压一截朱红短笔，取印章意 */
+.card-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1rpx;
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #B03A2E;
+}
+
+.card-name {
+  flex: 1;
+  min-width: 0;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 距离：黛青小字 */
+.card-distance {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 26rpx;
+  color: #5B7A6F;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 信息行：左标签、右深墨内容 */
+.card-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 18rpx;
+}
+
+.card-label {
+  width: 140rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 2rpx;
+  line-height: 1.7;
+}
+
+.card-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #2B2B28;
+  line-height: 1.7;
+}
+
+/* 空状态：极细圆圈 + 淡墨图标 + 大面积留白 */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 200rpx;
+  padding-top: 160rpx;
+}
+
+.empty-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(43, 43, 40, 0.22);
 }
 
 .empty-text {
-  margin-top: 20rpx;
-  font-size: 28rpx;
-  color: #999999;
-}
-
-.list-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 20rpx;
-}
-
-.card {
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  padding: 28rpx 32rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20rpx;
-}
-
-.card-name {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: #333333;
-  flex: 1;
-}
-
-.card-distance {
+  margin-top: 36rpx;
   font-size: 26rpx;
-  color: #2979ff;
-  margin-left: 16rpx;
-  white-space: nowrap;
-}
-
-.card-row {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 12rpx;
-}
-
-.card-label {
-  font-size: 26rpx;
-  color: #999999;
-  width: 140rpx;
-  flex-shrink: 0;
-}
-
-.card-value {
-  font-size: 26rpx;
-  color: #555555;
-  flex: 1;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 8rpx;
 }
 </style>
