@@ -12,11 +12,11 @@
           <view v-for="(image, index) in selectedImages" :key="index" class="photo-item">
             <image :src="image" class="photo-img" mode="aspectFill" @tap="previewImage(index)" />
             <view class="photo-remove" @tap="removeImage(index)">
-              <uni-icons type="clear" size="22" color="#e43d33" />
+              <uni-icons type="clear" size="22" color="#B03A2E" />
             </view>
           </view>
           <view v-if="selectedImages.length < 3" class="photo-add" @tap="chooseImage">
-            <uni-icons type="plusempty" size="36" color="#bbbbbb" />
+            <uni-icons type="plusempty" size="36" color="rgba(43,43,40,0.35)" />
             <text class="photo-add-text">添加照片</text>
           </view>
         </view>
@@ -31,16 +31,25 @@
           type="textarea"
           :maxlength="200"
           placeholder="写下你此刻的楚菜体验，例如：第一次见到活水养武昌鱼，太开眼了"
+          primary-color="#B03A2E"
+          placeholder-style="color: rgba(43, 43, 40, 0.35)"
+          :styles="{ color: '#2B2B28', backgroundColor: '#FBF8EF', disableColor: '#EAE3D2', borderColor: 'rgba(43, 43, 40, 0.22)' }"
         />
       </view>
 
       <!-- 打卡地点 -->
       <view class="field-block">
         <text class="field-label">打卡地点</text>
-        <uni-easyinput v-model="location" placeholder="例如：楚菜文化数字博物馆 展陈大厅" />
+        <uni-easyinput
+          v-model="location"
+          placeholder="例如：楚菜文化数字博物馆 展陈大厅"
+          primary-color="#B03A2E"
+          placeholder-style="color: rgba(43, 43, 40, 0.35)"
+          :styles="{ color: '#2B2B28', backgroundColor: '#FBF8EF', disableColor: '#EAE3D2', borderColor: 'rgba(43, 43, 40, 0.22)' }"
+        />
       </view>
 
-      <button class="save-btn" type="primary" :loading="isSaving" @tap="handleSave">
+      <button class="save-btn" :loading="isSaving" @tap="handleSave">
         保存打卡
       </button>
     </view>
@@ -55,19 +64,33 @@
       <loading-state :visible="isLoading" text="加载打卡记录中..." />
 
       <view v-if="!isLoading && records.length > 0" class="record-list">
-        <uni-card v-for="record in records" :key="record.id" class="record-card">
+        <uni-card
+          v-for="record in records"
+          :key="record.id"
+          class="record-card"
+          margin="0 0 28rpx 0"
+          spacing="0"
+          padding="40rpx 32rpx"
+          shadow="0 6rpx 20rpx rgba(43, 43, 40, 0.07)"
+        >
           <view class="record-head">
             <view class="record-meta">
               <text class="record-time">{{ formatTime(record.createdAt) }}</text>
               <text v-if="record.location" class="record-location">{{ record.location }}</text>
             </view>
             <view class="record-actions">
-              <uni-tag text="楚菜打卡" type="primary" size="small" :inverted="true" />
+              <uni-tag
+                text="楚菜打卡"
+                type="error"
+                size="small"
+                :inverted="true"
+                custom-style="color: #B03A2E; border-color: rgba(176, 58, 46, 0.55); background-color: #FBF8EF; border-radius: 2rpx; padding: 6rpx 14rpx; font-family: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif; letter-spacing: 4rpx;"
+              />
               <view class="record-share" @tap="handleShare(record)">
-                <uni-icons type="redo" size="20" color="#2979ff" />
+                <uni-icons type="redo" size="20" color="#B03A2E" />
               </view>
               <view class="record-delete" @tap="handleDelete(record)">
-                <uni-icons type="trash" size="20" color="#999999" />
+                <uni-icons type="trash" size="20" color="rgba(43,43,40,0.45)" />
               </view>
             </view>
           </view>
@@ -86,7 +109,9 @@
       </view>
 
       <view v-else-if="!isLoading" class="empty-state">
-        <uni-icons type="camera-filled" size="60" color="#cccccc" />
+        <view class="empty-ring">
+          <uni-icons type="camera-filled" size="60" color="rgba(43,43,40,0.35)" />
+        </view>
         <text class="empty-text">还没有打卡记录，拍下你的第一张楚菜瞬间吧</text>
       </view>
     </view>
@@ -266,33 +291,72 @@ export default {
 </script>
 
 <style scoped>
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
 .page {
-  background-color: #f5f5f5;
   min-height: 100vh;
-  padding: 20rpx;
+  background-color: #F3EEE3;
+  /* 宣纸帘纹：双向极淡织纹，纯 CSS 无外链 */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(43, 43, 40, 0.02) 0, rgba(43, 43, 40, 0.02) 2rpx, transparent 2rpx, transparent 14rpx),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 2rpx, transparent 2rpx, transparent 18rpx);
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
 }
 
+/* 墨线压顶 */
+.page::before {
+  content: '';
+  display: block;
+  height: 4rpx;
+  background-color: #2B2B28;
+}
+
+/* 册页白卡：白页贴于宣纸之上 */
 .section {
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  padding: 24rpx;
-  margin-bottom: 24rpx;
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  padding: 40rpx 32rpx;
+  margin: 28rpx 48rpx 0;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
+/* 题签：衬线松烟墨，下接界格细线 + 朱红短笔 */
 .section-title {
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  padding-bottom: 18rpx;
   margin-bottom: 24rpx;
-  font-size: 32rpx;
-  font-weight: bold;
-  color: #333333;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.12);
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 2rpx;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1rpx;
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #B03A2E;
 }
 
 .section-count {
-  font-size: 26rpx;
-  font-weight: normal;
-  color: #999999;
+  font-size: 24rpx;
+  font-weight: 400;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 2rpx;
 }
 
 .photo-grid {
@@ -307,17 +371,28 @@ export default {
   margin: 0 16rpx 16rpx 0;
 }
 
+/* 照片：极细墨线压边，不做花哨圆角 */
 .photo-img {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 12rpx;
+  border: 1rpx solid rgba(43, 43, 40, 0.15);
+  border-radius: 2rpx;
+  box-sizing: border-box;
+  background-color: #EAE3D2;
 }
 
 .photo-remove {
   position: absolute;
-  top: -12rpx;
-  right: -12rpx;
-  background-color: #ffffff;
+  top: -14rpx;
+  right: -14rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FBF8EF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
   border-radius: 50%;
 }
 
@@ -328,37 +403,63 @@ export default {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 2rpx dashed #cccccc;
-  border-radius: 12rpx;
+  background-color: #FBF8EF;
+  border: 1rpx dashed rgba(43, 43, 40, 0.25);
+  border-radius: 2rpx;
   box-sizing: border-box;
 }
 
 .photo-add-text {
   margin-top: 8rpx;
-  font-size: 24rpx;
-  color: #999999;
+  font-size: 22rpx;
+  color: rgba(43, 43, 40, 0.45);
+  letter-spacing: 2rpx;
 }
 
 .photo-tip {
   display: block;
-  margin-top: 8rpx;
-  font-size: 24rpx;
-  color: #999999;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: rgba(43, 43, 40, 0.45);
+  letter-spacing: 2rpx;
+  line-height: 1.6;
 }
 
 .field-block {
-  margin-top: 24rpx;
+  margin-top: 28rpx;
 }
 
+/* 字段题签：衬线松烟墨 */
 .field-label {
   display: block;
-  font-size: 28rpx;
-  color: #333333;
-  margin-bottom: 12rpx;
+  margin-bottom: 14rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2B2B28;
+  letter-spacing: 4rpx;
+  line-height: 1.5;
 }
 
+/* 朱红印章按钮：白文、内嵌细刻线 */
 .save-btn {
-  margin-top: 32rpx;
+  margin-top: 40rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  background-color: #B03A2E;
+  color: #F7F3E8;
+  border: none;
+  border-radius: 2rpx;
+  box-shadow: inset 0 0 0 2rpx rgba(247, 243, 232, 0.32);
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+}
+
+.save-btn::after {
+  border: none;
 }
 
 .record-list {
@@ -366,15 +467,19 @@ export default {
   flex-direction: column;
 }
 
+/* 历史记录册页白卡：底色 / 墨线 / 圆角 8rpx 由 uni-card 视觉属性给出，此处补墨线色 */
 .record-card {
-  margin-bottom: 16rpx;
+  border-color: rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
 }
 
 .record-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12rpx;
+  padding-bottom: 16rpx;
+  margin-bottom: 16rpx;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.12);
 }
 
 .record-meta {
@@ -384,13 +489,15 @@ export default {
 
 .record-time {
   font-size: 24rpx;
-  color: #999999;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 2rpx;
 }
 
 .record-location {
-  margin-top: 4rpx;
+  margin-top: 6rpx;
   font-size: 24rpx;
-  color: #2979ff;
+  color: #5B7A6F;
+  letter-spacing: 2rpx;
 }
 
 .record-actions {
@@ -411,33 +518,53 @@ export default {
 .record-note {
   display: block;
   font-size: 28rpx;
-  color: #333333;
-  line-height: 1.6;
+  color: #2B2B28;
+  line-height: 1.7;
 }
 
 .record-images {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 16rpx;
+  margin-top: 20rpx;
 }
 
+/* 记录照片：极细墨线压边，不做花哨圆角 */
 .record-img {
+  display: block;
   width: 200rpx;
   height: 200rpx;
-  border-radius: 12rpx;
+  border: 1rpx solid rgba(43, 43, 40, 0.15);
+  border-radius: 2rpx;
+  box-sizing: border-box;
+  background-color: #EAE3D2;
   margin: 0 16rpx 16rpx 0;
 }
 
+/* 空状态：极细圆圈 + 淡墨图标 + 大面积留白 */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 60rpx 0;
+  justify-content: center;
+  padding: 24rpx 0 16rpx;
+}
+
+.empty-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(43, 43, 40, 0.22);
 }
 
 .empty-text {
-  margin-top: 20rpx;
+  margin-top: 28rpx;
   font-size: 26rpx;
-  color: #999999;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 4rpx;
+  line-height: 1.6;
+  text-align: center;
 }
 </style>
