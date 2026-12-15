@@ -14,6 +14,10 @@
         />
         <view v-else class="avatar-placeholder">
           <text v-if="user.nickname" class="avatar-letter">{{ user.nickname.charAt(0) }}</text>
+          <view v-else class="avatar-figure">
+            <view class="avatar-figure-head"></view>
+            <view class="avatar-figure-shoulder"></view>
+          </view>
         </view>
       </view>
       <text class="header-nickname">{{ user.nickname || '游客' }}</text>
@@ -269,6 +273,35 @@ export default {
   font-weight: 700;
   color: #F7F3E8;
   line-height: 1;
+}
+
+/* 默认游客小人：宣纸米剪影置于朱红圆底之上 */
+.avatar-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 头部：正圆 */
+.avatar-figure-head {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background-color: #F3EEE3;
+}
+
+/* 肩部：半圆，上两角圆角 */
+.avatar-figure-shoulder {
+  width: 92rpx;
+  height: 46rpx;
+  margin-top: 10rpx;
+  border-radius: 92rpx 92rpx 0 0;
+  background-color: #F3EEE3;
 }
 
 .header-nickname {
