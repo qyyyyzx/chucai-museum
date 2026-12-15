@@ -1,8 +1,10 @@
 <template>
   <view class="page">
+    <!-- 墨线压顶 -->
+    <view class="ink-bar"></view>
 
-    <!-- 头像 + 只读信息区 -->
-    <view class="profile-header">
+    <!-- 头像 + 只读信息区：册页白卡 -->
+    <view class="profile-card">
       <view class="avatar-wrap">
         <image
           v-if="user.avatar"
@@ -12,15 +14,20 @@
         />
         <view v-else class="avatar-placeholder">
           <text v-if="user.nickname" class="avatar-letter">{{ user.nickname.charAt(0) }}</text>
+          <view v-else class="avatar-figure">
+            <view class="avatar-figure-head"></view>
+            <view class="avatar-figure-shoulder"></view>
+          </view>
         </view>
       </view>
       <text class="header-nickname">{{ user.nickname || '游客' }}</text>
+      <view class="header-gold-line"></view>
       <text v-if="isLoggedIn && user.openid" class="header-meta">openid：{{ user.openid }}</text>
       <text v-if="isLoggedIn && user.createdAt" class="header-meta">注册时间：{{ formatDate(user.createdAt) }}</text>
       <text v-if="!isLoggedIn" class="hint-text">填写昵称后保存即可完成首次登录</text>
     </view>
 
-    <!-- 编辑区 -->
+    <!-- 编辑区：册页白卡 -->
     <view class="section">
       <view class="field-block">
         <text class="field-label">昵称</text>
@@ -40,16 +47,16 @@
       </view>
     </view>
 
-    <!-- 保存按钮 -->
+    <!-- 保存按钮：朱红底白字 -->
     <view class="btn-wrap">
-      <button class="save-btn" type="primary" :loading="isSaving" @tap="handleSave">
+      <button class="save-btn" :loading="isSaving" @tap="handleSave">
         保存
       </button>
     </view>
 
     <!-- 退出登录按钮：已登录才显示 -->
     <view v-if="isLoggedIn" class="btn-wrap">
-      <button class="logout-btn" type="warn" @tap="handleLogout">
+      <button class="logout-btn" @tap="handleLogout">
         退出登录
       </button>
     </view>
@@ -190,81 +197,164 @@ export default {
 </script>
 
 <style scoped>
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 楚汉金 #D4AF37：月洞窗描金、标题下短金线
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
 .page {
-  background-color: #f5f5f5;
   min-height: 100vh;
-  padding: 20rpx;
+  background-color: #F3EEE3;
+  /* 宣纸帘纹：双向极淡织纹，纯 CSS 无外链 */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(43, 43, 40, 0.02) 0, rgba(43, 43, 40, 0.02) 2rpx, transparent 2rpx, transparent 14rpx),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 2rpx, transparent 2rpx, transparent 18rpx);
+  padding: 0 40rpx 48rpx;
+  box-sizing: border-box;
 }
 
-/* 头像 + 只读信息区 */
-.profile-header {
+/* 墨线压顶：与宣纸页边齐平 */
+.ink-bar {
+  height: 4rpx;
+  background-color: #2B2B28;
+  margin: 0 -40rpx 36rpx;
+}
+
+/* 头像 + 只读信息区：册页白卡 */
+.profile-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  padding: 48rpx 24rpx 36rpx;
-  margin-bottom: 24rpx;
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
+/* 月洞窗：正圆 + 楚汉金描边 */
 .avatar-wrap {
-  width: 160rpx;
-  height: 160rpx;
+  width: 168rpx;
+  height: 168rpx;
   border-radius: 50%;
+  border: 2rpx solid #D4AF37;
+  background-color: #FBF8EF;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 24rpx;
+  box-sizing: border-box;
 }
 
 .avatar-img {
+  display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
 }
 
+/* 占位印章：朱红底、纸白字 */
 .avatar-placeholder {
   width: 100%;
   height: 100%;
-  background-color: #c8a97e;
+  background-color: #B03A2E;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .avatar-letter {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 64rpx;
-  color: #ffffff;
-  font-weight: bold;
+  font-weight: 700;
+  color: #F7F3E8;
   line-height: 1;
 }
 
+/* 默认游客小人：宣纸米剪影置于朱红圆底之上 */
+.avatar-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 头部：正圆 */
+.avatar-figure-head {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background-color: #F3EEE3;
+}
+
+/* 肩部：半圆，上两角圆角 */
+.avatar-figure-shoulder {
+  width: 92rpx;
+  height: 46rpx;
+  margin-top: 10rpx;
+  border-radius: 92rpx 92rpx 0 0;
+  background-color: #F3EEE3;
+}
+
 .header-nickname {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #333333;
-  margin-bottom: 12rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 4rpx;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 标题下短金线 */
+.header-gold-line {
+  width: 72rpx;
+  height: 4rpx;
+  background-color: #D4AF37;
+  border-radius: 2rpx;
+  margin-top: 16rpx;
+  margin-bottom: 20rpx;
 }
 
 .header-meta {
   font-size: 24rpx;
-  color: #999999;
+  color: #5B7A6F;
+  letter-spacing: 2rpx;
+  line-height: 1.6;
   margin-top: 8rpx;
+  text-align: center;
+  word-break: break-all;
 }
 
 .hint-text {
   font-size: 24rpx;
-  color: #c8a97e;
+  color: #5B7A6F;
+  letter-spacing: 2rpx;
+  line-height: 1.6;
   margin-top: 16rpx;
+  text-align: center;
 }
 
-/* 编辑区 */
+/* 编辑区：册页白卡 */
 .section {
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  padding: 24rpx;
-  margin-bottom: 24rpx;
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
 .field-block {
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
 }
 
 .field-block:last-child {
@@ -273,21 +363,51 @@ export default {
 
 .field-label {
   display: block;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 28rpx;
-  color: #333333;
-  margin-bottom: 12rpx;
+  font-weight: 600;
+  color: rgba(43, 43, 40, 0.6);
+  letter-spacing: 4rpx;
+  margin-bottom: 16rpx;
 }
 
 /* 按钮区 */
 .btn-wrap {
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
 }
 
-.save-btn {
-  width: 100%;
-}
-
+.save-btn,
 .logout-btn {
   width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  border-radius: 8rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  box-sizing: border-box;
+}
+
+/* 去掉 uni-app 按钮默认边框线 */
+.save-btn::after,
+.logout-btn::after {
+  border: none;
+}
+
+/* 保存：印泥朱红底、白字 */
+.save-btn {
+  background-color: #B03A2E;
+  color: #FFFFFF;
+  border: 1rpx solid #B03A2E;
+  box-shadow: 0 6rpx 20rpx rgba(176, 58, 46, 0.18);
+}
+
+/* 退出登录：宣纸底、松烟墨字、细线描边 */
+.logout-btn {
+  background-color: transparent;
+  color: #2B2B28;
+  border: 1rpx solid rgba(43, 43, 40, 0.45);
 }
 </style>

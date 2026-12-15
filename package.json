@@ -18,6 +18,8 @@
     "@dcloudio/uni-mp-weixin": "vue3",
     "@dcloudio/uni-ui": "latest",
     "@dcloudio/vite-plugin-uni": "vue3",
+    "openai": "^7.47.0",
+    "pptxgenjs": "^4.0.1",
     "vue": "^3.5.0"
   },
   "devDependencies": {

@@ -2,9 +2,9 @@
   <view v-if="visible" class="error-message">
     <view class="error-content">
       <uni-icons :type="iconType" size="60" :color="iconColor" />
-      <text class="error-text">{{ text }}</text>
+      <text class="error-text">{{ displayText }}</text>
       <button v-if="retry" class="retry-button" @tap="$emit('retry')">
-        <uni-icons type="refresh" size="16" color="#ffffff" />
+        <uni-icons type="refresh" size="16" color="#F7F3E8" />
         <text class="retry-text">重试</text>
       </button>
     </view>
@@ -28,6 +28,11 @@ export default {
       type: String,
       default: '加载失败'
     },
+    /** 兼容历史调用方传入的 :message，优先级高于 text */
+    message: {
+      type: String,
+      default: ''
+    },
     retry: {
       type: Boolean,
       default: false
@@ -35,6 +40,10 @@ export default {
   },
   emits: ['retry'],
   computed: {
+    /** 优先展示 message，未传时回退到 text，兼容新旧两种用法 */
+    displayText() {
+      return this.message || this.text
+    },
     iconType() {
       const icons = {
         default: 'info',
@@ -46,12 +55,12 @@ export default {
     },
     iconColor() {
       const colors = {
-        default: '#ff6b6b',
-        network: '#ffa502',
-        data: '#ff6b6b',
-        permission: '#ff6b6b'
+        default: '#B03A2E',
+        network: '#2B2B28',
+        data: '#B03A2E',
+        permission: '#B03A2E'
       }
-      return colors[this.type] || '#ff6b6b'
+      return colors[this.type] || '#B03A2E'
     }
   }
 }
@@ -74,8 +83,9 @@ export default {
 .error-text {
   margin-top: 20rpx;
   font-size: 28rpx;
-  color: #666666;
+  color: rgba(43, 43, 40, 0.55);
   text-align: center;
+  letter-spacing: 2rpx;
 }
 
 .retry-button {
@@ -83,12 +93,14 @@ export default {
   align-items: center;
   justify-content: center;
   margin-top: 30rpx;
-  background-color: #2979ff;
-  color: #ffffff;
+  background-color: #B03A2E;
+  color: #F7F3E8;
   border: none;
-  border-radius: 8rpx;
+  border-radius: 2rpx;
+  box-shadow: inset 0 0 0 2rpx rgba(247, 243, 232, 0.35);
   padding: 16rpx 40rpx;
   font-size: 28rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   line-height: 1.5;
 }
 
@@ -98,5 +110,6 @@ export default {
 
 .retry-text {
   margin-left: 8rpx;
+  letter-spacing: 4rpx;
 }
 </style>

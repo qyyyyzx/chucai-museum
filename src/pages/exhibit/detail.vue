@@ -8,17 +8,19 @@
 
     <!-- 菜品详情 -->
     <view v-else-if="detail && detail.type === 'dish'" class="content">
-      <!-- 顶部大图 -->
-      <image
-        v-if="detail.image && !imageError"
-        :src="detail.image"
-        class="hero-image"
-        mode="widthFix"
-        @error="imageError = true"
-      />
+      <!-- 顶部大图：册页插图位，两侧留白与册页卡对齐 -->
+      <view class="hero-wrap">
+        <image
+          v-if="detail.image && !imageError"
+          :src="detail.image"
+          class="hero-image"
+          mode="widthFix"
+          @error="imageError = true"
+        />
+      </view>
 
       <!-- 基本信息卡片 -->
-      <view class="card">
+      <view class="card title-card">
         <text class="title">{{ detail.name }}</text>
       </view>
 
@@ -42,33 +44,36 @@
             v-for="(item, index) in detail.ingredients"
             :key="index"
             :text="item"
-            type="primary"
+            type="default"
             size="normal"
             class="ingredient-tag"
+            custom-style="background-color:rgba(176,58,46,0.05);border-color:#B03A2E;color:#B03A2E;border-radius:4px;font-weight:600;letter-spacing:1px;"
           />
         </view>
       </view>
 
       <!-- 查看故事入口 -->
-      <view class="card story-btn" @tap="goStory">
-        <uni-icons type="book" size="18" color="#2979ff" />
+      <view class="card story-btn" hover-class="story-btn--hover" @tap="goStory">
+        <uni-icons type="book" size="18" color="#F7F3E8" />
         <text class="story-btn-text">查看故事</text>
       </view>
     </view>
 
     <!-- 名厨详情 -->
     <view v-else-if="detail && detail.type === 'chef'" class="content">
-      <!-- 顶部照片 -->
-      <image
-        v-if="detail.photo && !imageError"
-        :src="detail.photo"
-        class="hero-image"
-        mode="widthFix"
-        @error="imageError = true"
-      />
+      <!-- 顶部照片：册页插图位，两侧留白与册页卡对齐 -->
+      <view class="hero-wrap">
+        <image
+          v-if="detail.photo && !imageError"
+          :src="detail.photo"
+          class="hero-image"
+          mode="widthFix"
+          @error="imageError = true"
+        />
+      </view>
 
       <!-- 基本信息卡片 -->
-      <view class="card">
+      <view class="card title-card">
         <text class="title">{{ detail.name }}</text>
       </view>
 
@@ -86,9 +91,10 @@
             v-for="(dish, index) in detail.signatureDishes"
             :key="index"
             :text="dish"
-            type="primary"
+            type="default"
             size="normal"
             class="ingredient-tag"
+            custom-style="background-color:rgba(176,58,46,0.05);border-color:#B03A2E;color:#B03A2E;border-radius:4px;font-weight:600;letter-spacing:1px;"
           />
         </view>
       </view>
@@ -149,72 +155,143 @@ export default {
 </script>
 
 <style scoped>
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板（style-presets #21）：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 楚汉金 #D4AF37：标题顿笔短线、小节界格细线
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
 .page {
-  background-color: #f5f5f5;
   min-height: 100vh;
+  background-color: #F3EEE3;
+  /* 宣纸帘纹：双向极淡织纹，纯 CSS 无外链 */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(43, 43, 40, 0.02) 0, rgba(43, 43, 40, 0.02) 2rpx, transparent 2rpx, transparent 14rpx),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 2rpx, transparent 2rpx, transparent 18rpx);
+}
+
+/* 墨线压顶 */
+.page::before {
+  content: '';
+  display: block;
+  height: 4rpx;
+  background-color: #2B2B28;
 }
 
 .content {
-  padding-bottom: 40rpx;
+  padding-bottom: 48rpx;
+}
+
+/* 顶部大图：两侧留 48rpx 与册页卡对齐，外框与册页卡同制 */
+.hero-wrap {
+  padding: 32rpx 48rpx 0;
 }
 
 .hero-image {
   width: 100%;
   display: block;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  background-color: #EAE3D2;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
+/* 册页卡：白页贴于宣纸之上 */
 .card {
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  margin: 20rpx 24rpx 0;
-  padding: 32rpx;
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  margin: 28rpx 48rpx 0;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
+}
+
+/* 标题卡：下压一截楚汉金顿笔短线 */
+.title-card {
+  position: relative;
+  padding-bottom: 36rpx;
+}
+
+.title-card::after {
+  content: '';
+  position: absolute;
+  left: 32rpx;
+  bottom: 20rpx;
+  width: 56rpx;
+  height: 4rpx;
+  background-color: #D4AF37;
 }
 
 .title {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 40rpx;
-  font-weight: bold;
-  color: #1a1a1a;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 4rpx;
   line-height: 1.4;
 }
 
+/* 小节标题：衬线加粗 + 楚汉金界格细线，不用旧蓝色左边框 */
 .section-label {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 28rpx;
-  font-weight: bold;
-  color: #333333;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 4rpx;
   display: block;
-  margin-bottom: 16rpx;
-  padding-left: 12rpx;
-  border-left: 6rpx solid #2979ff;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  padding-bottom: 12rpx;
+  border-left: 2rpx solid #D4AF37;
+  border-bottom: 1rpx solid rgba(212, 175, 55, 0.35);
+  line-height: 1.4;
 }
 
 .section-body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 28rpx;
-  color: #555555;
+  color: rgba(43, 43, 40, 0.8);
+  letter-spacing: 1rpx;
   line-height: 1.8;
   display: block;
 }
 
+/* 标签组：衬线字体栈由容器继承给 uni-tag 文字 */
 .ingredients-wrap {
   display: flex;
   flex-wrap: wrap;
   gap: 16rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
 }
 
 .ingredient-tag {
   margin: 0;
 }
 
-/* 查看故事按钮 */
+/* 查看故事：朱红印章按钮，白文，圆角 8rpx（定义在 .card 之后以覆盖白底） */
 .story-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28rpx;
+  background-color: #B03A2E;
+  border: 1rpx solid #B03A2E;
+  border-radius: 8rpx;
+  box-shadow: inset 0 0 0 2rpx rgba(247, 243, 232, 0.28), 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
+}
+
+.story-btn--hover {
+  background-color: #9A3227;
+  border-color: #9A3227;
 }
 
 .story-btn-text {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 28rpx;
-  color: #2979ff;
-  margin-left: 8rpx;
+  font-weight: 600;
+  color: #F7F3E8;
+  letter-spacing: 6rpx;
+  margin-left: 12rpx;
 }
 </style>

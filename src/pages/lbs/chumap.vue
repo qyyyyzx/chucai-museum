@@ -291,104 +291,174 @@ export default {
 </script>
 
 <style scoped>
-/* 整体页面：浅灰背景，全屏高度，纵向布局 */
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板（style-presets #21）：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 楚汉金 #D4AF37：弹窗细金边、界格装饰
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
+/* 整体页面：宣纸米底 + 宣纸帘纹，全屏高度，纵向布局 */
 .page {
-  background-color: #f5f5f5;
+  background-color: #F3EEE3;
+  /* 宣纸帘纹：双向极淡织纹，纯 CSS 无外链 */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(43, 43, 40, 0.02) 0, rgba(43, 43, 40, 0.02) 2rpx, transparent 2rpx, transparent 14rpx),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 2rpx, transparent 2rpx, transparent 18rpx);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* 主体内容区：撑满剩余空间 */
+/* 墨线压顶 */
+.page::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  height: 4rpx;
+  background-color: #2B2B28;
+}
+
+/* 主体内容区：撑满剩余空间，四周留白对齐册页规范 */
 .body {
   flex: 1;
-  padding: 20rpx;
+  padding: 32rpx 48rpx 40rpx;
   box-sizing: border-box;
 }
 
-/* 空状态 */
+/* 空状态：极细圆圈 + 淡墨图标 + 大面积留白（圆圈由伪元素绘制，不改 DOM 结构） */
 .empty-state {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 200rpx;
+  padding-top: 160rpx;
+}
+
+/* 极细圆圈：绝对定位套在 60px 图标外圈 */
+.empty-state::before {
+  content: '';
+  position: absolute;
+  top: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200rpx;
+  height: 200rpx;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1rpx solid rgba(43, 43, 40, 0.22);
 }
 
 .empty-text {
-  margin-top: 20rpx;
-  font-size: 28rpx;
-  color: #999999;
+  /* 圆圈底部约 320rpx，文字下压至圆圈之外 */
+  margin-top: 56rpx;
+  font-size: 26rpx;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 8rpx;
 }
 
 /* 餐厅列表 */
 .list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 20rpx;
+  gap: 28rpx;
 }
 
-/* 餐厅卡片 */
+/* 餐厅卡片：楚风册页，白页贴于宣纸之上 */
 .card {
-  background-color: #ffffff;
-  border-radius: 16rpx;
-  padding: 28rpx 32rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
+  border-radius: 8rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
+/* 卡片头部：餐厅名称 + 距离，下接界格细线 */
 .card-header {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20rpx;
+  align-items: baseline;
+  padding-bottom: 20rpx;
+  margin-bottom: 8rpx;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.12);
+}
+
+/* 界格左端压一截朱红短笔，取印章意 */
+.card-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1rpx;
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #B03A2E;
 }
 
 .card-name {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: #333333;
   flex: 1;
+  min-width: 0;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* 距离：黛青小字 */
 .card-distance {
-  font-size: 26rpx;
-  color: #2979ff;
+  flex-shrink: 0;
   margin-left: 16rpx;
+  font-size: 26rpx;
+  color: #5B7A6F;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
 .card-row {
   display: flex;
   align-items: flex-start;
-  margin-top: 12rpx;
+  margin-top: 18rpx;
 }
 
 .card-label {
   font-size: 26rpx;
-  color: #999999;
+  color: rgba(43, 43, 40, 0.5);
   width: 140rpx;
   flex-shrink: 0;
+  letter-spacing: 2rpx;
+  line-height: 1.7;
 }
 
 .card-value {
   font-size: 26rpx;
-  color: #555555;
+  color: #2B2B28;
   flex: 1;
+  line-height: 1.7;
 }
 
 .card-remark {
   font-size: 24rpx;
-  color: #aaaaaa;
+  color: rgba(43, 43, 40, 0.38);
 }
 
 /* ========== 弹窗样式 ========== */
+/* 弹窗主体：白底细金边，圆角收至 8rpx */
 .popup-card {
-  background-color: #ffffff;
-  border-radius: 24rpx 24rpx 0 0;
+  background-color: #FFFFFF;
+  border-top: 2rpx solid #D4AF37;
+  border-radius: 8rpx 8rpx 0 0;
   padding: 32rpx;
   max-height: 70vh;
   overflow-y: auto;
   box-sizing: border-box;
+  box-shadow: 0 -6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
 .popup-header {
@@ -396,15 +466,19 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 24rpx;
-  border-bottom: 1rpx solid #eeeeee;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.12);
 }
 
 .popup-name {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #333333;
   flex: 1;
+  min-width: 0;
   padding-right: 16rpx;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2B2B28;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
 }
 
 .popup-close {
@@ -424,21 +498,22 @@ export default {
 
 .popup-label {
   font-size: 28rpx;
-  color: #999999;
+  color: rgba(43, 43, 40, 0.5);
   width: 160rpx;
   flex-shrink: 0;
+  letter-spacing: 2rpx;
 }
 
 .popup-value {
   font-size: 28rpx;
-  color: #333333;
+  color: #2B2B28;
   flex: 1;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .popup-remark {
   font-size: 24rpx;
-  color: #aaaaaa;
+  color: rgba(43, 43, 40, 0.38);
 }
 
 .popup-tags {
@@ -452,19 +527,22 @@ export default {
   margin-top: 40rpx;
 }
 
+/* 一键导航：印泥朱红主按钮 */
 .navigate-btn {
   width: 100%;
   height: 88rpx;
-  background-color: #2979ff;
-  border-radius: 12rpx;
+  background-color: #B03A2E;
+  border-radius: 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .navigate-btn-text {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 30rpx;
-  color: #ffffff;
-  font-weight: bold;
+  color: #F7F3E8;
+  font-weight: 700;
+  letter-spacing: 4rpx;
 }
 </style>
