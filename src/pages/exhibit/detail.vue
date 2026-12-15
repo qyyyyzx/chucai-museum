@@ -47,13 +47,13 @@
             type="default"
             size="normal"
             class="ingredient-tag"
-            custom-style="background-color:rgba(176,58,46,0.06);border-color:rgba(176,58,46,0.5);color:#B03A2E;border-radius:2px;font-weight:600;letter-spacing:1px;"
+            custom-style="background-color:rgba(176,58,46,0.05);border-color:#B03A2E;color:#B03A2E;border-radius:4px;font-weight:600;letter-spacing:1px;"
           />
         </view>
       </view>
 
       <!-- 查看故事入口 -->
-      <view class="card story-btn" @tap="goStory">
+      <view class="card story-btn" hover-class="story-btn--hover" @tap="goStory">
         <uni-icons type="book" size="18" color="#F7F3E8" />
         <text class="story-btn-text">查看故事</text>
       </view>
@@ -94,7 +94,7 @@
             type="default"
             size="normal"
             class="ingredient-tag"
-            custom-style="background-color:rgba(176,58,46,0.06);border-color:rgba(176,58,46,0.5);color:#B03A2E;border-radius:2px;font-weight:600;letter-spacing:1px;"
+            custom-style="background-color:rgba(176,58,46,0.05);border-color:#B03A2E;color:#B03A2E;border-radius:4px;font-weight:600;letter-spacing:1px;"
           />
         </view>
       </view>
@@ -183,7 +183,7 @@ export default {
   padding-bottom: 48rpx;
 }
 
-/* 顶部大图：两侧留 48rpx 与册页卡对齐，圆角收克制到 8rpx */
+/* 顶部大图：两侧留 48rpx 与册页卡对齐，外框与册页卡同制 */
 .hero-wrap {
   padding: 32rpx 48rpx 0;
 }
@@ -191,8 +191,10 @@ export default {
 .hero-image {
   width: 100%;
   display: block;
+  border: 1rpx solid rgba(43, 43, 40, 0.12);
   border-radius: 8rpx;
   background-color: #EAE3D2;
+  box-shadow: 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
 }
 
 /* 册页卡：白页贴于宣纸之上 */
@@ -230,7 +232,7 @@ export default {
   line-height: 1.4;
 }
 
-/* 小节标题：衬线加粗 + 楚汉金细线，不用旧蓝色左边框 */
+/* 小节标题：衬线加粗 + 楚汉金界格细线，不用旧蓝色左边框 */
 .section-label {
   font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 28rpx;
@@ -240,7 +242,9 @@ export default {
   display: block;
   margin-bottom: 20rpx;
   padding-left: 16rpx;
-  border-left: 4rpx solid #D4AF37;
+  padding-bottom: 12rpx;
+  border-left: 2rpx solid #D4AF37;
+  border-bottom: 1rpx solid rgba(212, 175, 55, 0.35);
   line-height: 1.4;
 }
 
@@ -275,6 +279,11 @@ export default {
   border: 1rpx solid #B03A2E;
   border-radius: 8rpx;
   box-shadow: inset 0 0 0 2rpx rgba(247, 243, 232, 0.28), 0 6rpx 20rpx rgba(43, 43, 40, 0.07);
+}
+
+.story-btn--hover {
+  background-color: #9A3227;
+  border-color: #9A3227;
 }
 
 .story-btn-text {
