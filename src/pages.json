@@ -57,9 +57,9 @@
     }
   ],
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#2979ff",
-    "backgroundColor": "#ffffff",
+    "color": "#7C7C7A",
+    "selectedColor": "#B03A2E",
+    "backgroundColor": "#F3EEE3",
     "borderStyle": "black",
     "list": [
       {
@@ -87,7 +87,7 @@
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "楚菜文化数字博物馆",
-    "navigationBarBackgroundColor": "#ffffff",
-    "backgroundColor": "#f5f5f5"
+    "navigationBarBackgroundColor": "#F3EEE3",
+    "backgroundColor": "#F3EEE3"
   }
 }
