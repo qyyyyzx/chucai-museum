@@ -108,10 +108,19 @@ export default {
 </script>
 
 <style scoped>
-/* 外层容器：白色背景，底部阴影分隔内容区 */
+/*
+ * 新中式 · 楚风册页 —— 楚菜文化数字博物馆
+ * 色板（style-presets #21）：宣纸米 #F3EEE3 / 松烟墨 #2B2B28 / 印泥朱红 #B03A2E / 黛青 #5B7A6F
+ * 楚汉金 #D4AF37：顶部金线、选中态顿笔线
+ * 半透明色均由以上 token 推导，不新增色相
+ */
+
+/* 外层容器：宣纸米底，顶部金线 + 底部界格细线分隔内容区 */
 .timeslot-bar {
-  background-color: #ffffff;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  background-color: #F3EEE3;
+  border-top: 2rpx solid #D4AF37;
+  border-bottom: 1rpx solid rgba(43, 43, 40, 0.25);
+  box-shadow: 0 2rpx 8rpx rgba(43, 43, 40, 0.06);
 }
 
 /* scroll-view 需要显式设置宽度才能横向滚动 */
@@ -141,6 +150,23 @@ export default {
   cursor: pointer;
 }
 
+/* 时辰之间的界格细线：绝对定位伪元素，不参与横向滚动布局 */
+.slot-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 36rpx;
+  background-color: rgba(43, 43, 40, 0.2);
+}
+
+/* 首个时辰不画左界格 */
+.slot-item:first-child::before {
+  display: none;
+}
+
 /* info 图标容器：绝对定位在卡片右上角 */
 .slot-info-icon {
   position: absolute;
@@ -150,41 +176,44 @@ export default {
   cursor: pointer;
 }
 
-/* 上行：时辰名称 + 别名 */
+/* 上行：时辰名称 + 别名，衬线字 + 松烟墨 */
 .slot-name {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 26rpx;
-  color: #666666;
+  color: #2B2B28;
+  letter-spacing: 2rpx;
   line-height: 1.4;
   white-space: nowrap;
 }
 
-/* 下行：时段范围 */
+/* 下行：时段范围，灰墨小字 */
 .slot-period {
   font-size: 22rpx;
-  color: #999999;
+  color: rgba(43, 43, 40, 0.5);
+  letter-spacing: 2rpx;
   margin-top: 6rpx;
   white-space: nowrap;
   line-height: 1.4;
 }
 
-/* 选中态：文字变蓝加粗 */
+/* 选中态：松烟墨加粗 */
 .slot-item--active .slot-name {
-  color: #2979ff;
-  font-weight: bold;
+  color: #2B2B28;
+  font-weight: 700;
 }
 
 .slot-item--active .slot-period {
-  color: #2979ff;
+  color: #5B7A6F;
 }
 
-/* 选中态底部蓝色指示线 */
+/* 选中态底部楚汉金顿笔线：两端出锋；不支持 clip-path 时退化为直细线 */
 .slot-indicator {
   position: absolute;
   bottom: 0;
   left: 20rpx;
   right: 20rpx;
-  height: 4rpx;
-  background-color: #2979ff;
-  border-radius: 2rpx;
+  height: 6rpx;
+  background-color: #D4AF37;
+  clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
 }
 </style>
