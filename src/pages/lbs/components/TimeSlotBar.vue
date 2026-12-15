@@ -137,16 +137,17 @@ export default {
   padding: 0 8rpx;
 }
 
-/* 单个时辰卡片 */
+/* 单个时辰卡片：顶部留出独立图标区（padding-top 覆盖图标高度），宽度稳定不压缩 */
 .slot-item {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 20rpx 24rpx 16rpx;
+  box-sizing: border-box;
+  padding: 56rpx 24rpx 16rpx;
   position: relative;
-  min-width: 160rpx;
+  min-width: 180rpx;
   cursor: pointer;
 }
 
@@ -167,16 +168,26 @@ export default {
   display: none;
 }
 
-/* info 图标容器：绝对定位在卡片右上角 */
+/* info 图标容器：绝对定位在卡片右上角独立区域，宣纸米底色做视觉隔离，不遮挡文字 */
 .slot-info-icon {
   position: absolute;
   top: 8rpx;
   right: 8rpx;
-  padding: 8rpx;
+  width: 36rpx;
+  height: 36rpx;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #F3EEE3;
+  z-index: 1;
+  line-height: 1;
   cursor: pointer;
 }
 
-/* 上行：时辰名称 + 别名，衬线字 + 松烟墨 */
+/* 上行：时辰名称 + 别名，衬线字 + 松烟墨；右侧留白避开右上角图标 */
 .slot-name {
   font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 26rpx;
@@ -184,6 +195,8 @@ export default {
   letter-spacing: 2rpx;
   line-height: 1.4;
   white-space: nowrap;
+  padding-right: 12rpx;
+  margin-top: 4rpx;
 }
 
 /* 下行：时段范围，灰墨小字 */
